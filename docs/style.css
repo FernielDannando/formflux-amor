@@ -14,3 +14,13 @@ footer{text-align:center;color:#9eb3c4;font-size:13px;line-height:1.6;margin:23p
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
 #focusPetal{font-size:13px;min-height:34px;padding:5px 8px}
+/* Keep the phone layout fluid even when a localized option is wide. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+main,.experience,.controls,.stage{min-width:0;width:100%}
+.filter-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+.filter-row label,select,.language-select{min-width:0}
+.actions{display:grid;grid-template-columns:minmax(0,1fr) 43px 43px minmax(0,1fr)}
+.actions button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.translation{min-width:0}
+.language-select{width:min(40%,145px)}
+@media(max-width:530px){.playline{gap:6px}.playline button{min-width:39px;padding:5px}.playline span{min-width:40px}.gesture{display:none}.stage-label{font-size:11px}.actions button{padding:6px 4px}.language-select{width:min(42%,130px)}}
