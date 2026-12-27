@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><meta name="description" content="Cinco flores hechas de frases de amor en 42 idiomas.">
+<title>Una flor para ti · FormFlux</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<header><span class="eyebrow">Una flor para ti</span><h1>42 maneras de decir<br><span>te amo.</span></h1><p>Cada flor está hecha de palabras para ti.</p></header>
+<section class="experience" aria-label="Flor 3D interactiva">
+<div class="stage" id="stage"><canvas id="canvas" aria-label="Flor animada, arrastra para girar y pellizca para acercar"></canvas><img id="fallback" src="preview.png" alt="Rosa azul formada por frases de amor" hidden><div id="loading" role="status">Preparando tu flor…</div><div id="notice" hidden></div><div class="stage-label" id="stageLabel">ROSA · AZUL OCÉANO</div><div class="gesture">Arrastra · pellizca para ampliar</div></div>
+<div class="controls">
+<div class="playline"><button id="play" aria-label="Pausar">❚❚</button><input id="timeline" aria-label="Tiempo de la animación" type="range" min="0" max="15" step=".1" value="0"><span id="time">0.0 s</span><button id="replay" aria-label="Repetir animación">↻</button></div>
+<div class="filter-row">
+<label>Flor <select id="flower" aria-label="Tipo de flor"></select></label>
+<label>Color <select id="color" aria-label="Color de la flor"><option value="azul">Azul océano</option><option value="rosa">Rosa</option><option value="rojo">Rojo rubí</option><option value="violeta">Violeta</option><option value="dorado">Dorado</option><option value="blanco">Blanco hielo</option><option value="custom">Personalizado</option></select></label>
+<label class="swatch" title="Color personalizado"><span>Elegir</span><input type="color" id="custom" aria-label="Elegir color personalizado" value="#1676b2"></label>
+</div>
+<div class="actions"><button id="full">Ver flor completa</button><button id="near" aria-label="Acercar">＋</button><button id="far" aria-label="Alejar">−</button><button id="reset">Restablecer vista</button></div>
+</div></section>
+<section class="translation" aria-label="Frases en diferentes idiomas"><div><span class="eyebrow" id="language">Español</span><div id="phrase" dir="auto">Te amo</div></div><label class="language-select">Idioma<select id="languageSelect" aria-label="Seleccionar idioma"></select><button id="focusPetal" type="button">Ver pétalo</button></label></section>
+<footer>Hecho de palabras, para ti.<br><small>FormFlux · Adaptación MIT · Sin rastreo ni cuentas.</small></footer>
+</main>
+<script type="module" src="app.js"></script></body></html>

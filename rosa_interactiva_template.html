@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42 formas de decir te amo · Rosa 3D</title>
+<!-- Original FormFlux rose geometry: Sxnjiq/formflux. MIT license:
+__ORIGINAL_LICENSE__
+-->
+<style>
+:root{color-scheme:dark;--bg:#100a10;--panel:#1b1019;--line:#4c263d;--pink:#ff9fc6;--dim:#c3a5b3}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:#fff2f6;font-family:Segoe UI,system-ui,sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{padding:18px 28px 15px;background:linear-gradient(115deg,#24121f,#100a10);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mark{font-size:11px;letter-spacing:.21em;text-transform:uppercase;color:#e68fb4;font-weight:700}h1{font-size:clamp(21px,3vw,34px);margin:4px 0 0;font-weight:600;letter-spacing:-.035em}
+.badge{font-size:11px;letter-spacing:.07em;border:1px solid #704057;border-radius:100px;padding:8px 13px;color:#f5bed8;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;flex:1;min-height:0}
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 48% 42%,#29101d 0%,#0b070d 62%,#080609 100%)}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}canvas:active{cursor:grabbing}
+.help{position:absolute;left:16px;bottom:16px;font-size:12px;line-height:1.5;color:#d4a7bf;pointer-events:none;text-shadow:0 2px 8px #000}
+.hint{position:absolute;top:16px;left:16px;color:#d4a7bf;font-size:12px;pointer-events:none}.error{position:absolute;top:30%;left:10%;right:10%;background:#2d1324;padding:20px;border:1px solid #ff9fc6;border-radius:15px;display:none}
+aside{padding:22px;display:flex;flex-direction:column;gap:15px;background:linear-gradient(180deg,#20111c,#120c12);border-left:1px solid var(--line);overflow:auto;min-height:0}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:#f0a1c2;font-weight:700}
+.card{padding:17px 14px;border:1px solid #5c2a44;border-radius:15px;background:#271320;min-height:100px;display:flex;flex-direction:column;justify-content:center}
+#phrase{font-family:Georgia, 'Segoe UI', serif;font-size:clamp(21px,2.4vw,31px);margin-top:8px;color:#ffe2ef;overflow-wrap:anywhere}
+#language{color:#f1a7c8;font-size:12px;font-weight:600}#counter{font-size:13px;color:#b898a8;margin-top:7px}
+select,button{font:inherit;color:inherit;border:1px solid #704057;border-radius:9px;background:#321b2a;padding:10px 11px;cursor:pointer}
+select{width:100%;font-size:13px}button:hover{background:#4a243b;border-color:#f08eb9}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}button.primary{background:#b13b70;border-color:#e66b9c;font-weight:600}.actions button{font-size:13px}button[aria-pressed=true]{background:#6b2548;border-color:#ff9fc6}
+.tip{margin:0;color:var(--dim);font-size:13px;line-height:1.55}.footer{margin-top:auto;color:#947789;font-size:10px;line-height:1.5}.footer a{color:inherit}
+@media(max-width:760px){header{padding:11px 15px}.badge{display:none}main{grid-template-columns:1fr;grid-template-rows:minmax(48vh,1fr) auto}aside{padding:12px 16px;gap:9px;border-left:0;border-top:1px solid var(--line);max-height:43vh}.card{min-height:65px;padding:8px 12px}#phrase{font-size:23px}.tip,.footer{display:none}.hint{display:none}.help{font-size:11px}}
+</style></head>
+<body>
+<header><div><div class="mark">FORM · FLUX / edición amor</div><h1>42 formas de decir te amo</h1></div><div class="badge" id="badge">VISOR 3D · OFFLINE</div></header>
+<main>
+<section class="stage"><canvas id="view" tabindex="0" aria-label="Rosa tridimensional interactiva"></canvas>
+<div class="hint" id="hint">42 pétalos hechos de palabras · arrastra para descubrirlos</div><div class="help">Arrastra para rotar · rueda para acercar<br>Clic en un pétalo o selecciónalo a la derecha</div><div id="error" class="error"></div></section>
+<aside><span class="eyebrow">Un idioma por pétalo</span><div class="card" aria-live="polite"><span id="language">Español</span><div id="phrase" dir="auto">Te amo</div><div id="counter">Pétalo 1 de 42</div></div>
+<label for="petals" class="eyebrow">Explorar un idioma</label><select id="petals" aria-label="Seleccionar idioma"></select>
+<div class="actions"><button id="prev">← Anterior</button><button id="next">Siguiente →</button><button id="focus" class="primary">Enfocar</button><button id="solo" aria-pressed="false">Aislar pétalo</button><button id="zoomIn">+ Cerca</button><button id="zoomOut">− Lejos</button></div>
+<button id="reset">🌹 Ver rosa completa</button><p class="tip">Cada pétalo conserva la geometría original de FormFlux. La silueta completa se dibuja con frases repetidas. Aísla un pétalo para leerlo sin que los demás lo oculten. También puedes usar las flechas del teclado.</p>
+<div class="footer">Geometría: FormFlux, Sxnjiq · MIT<br>Visor local, sin internet ni datos personales.</div></aside>
+</main>
+<script type="application/json" id="data">__ROSE_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent), canvas=document.getElementById("view");
+const gl=canvas.getContext("webgl2",{antialias:true,alpha:true,premultipliedAlpha:false,powerPreference:"high-performance"});
+const error=document.getElementById("error");
+function fail(e){error.style.display="block";error.textContent="No fue posible iniciar WebGL 2: "+e;document.getElementById("badge").textContent="GPU NO DISPONIBLE";}
+const dropdown=document.getElementById("petals"), phrase=document.getElementById("phrase"), lang=document.getElementById("language"), counter=document.getElementById("counter"), soloBtn=document.getElementById("solo");
+data.petals.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=(i+1)+". "+p.language;dropdown.append(o);});
+let selected=0, isolated=false, yaw=.32, pitch=.35, distance=8.45, target=[0,-.53,0];
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+function setSelected(i){selected=(i+42)%42;dropdown.value=selected;lang.textContent=data.petals[selected].language;phrase.textContent=data.petals[selected].phrase;counter.textContent="Pétalo "+(selected+1)+" de 42";document.getElementById("hint").textContent=isolated?"Pétalo aislado · arrastra para rotar":"42 pétalos · clic para seleccionar";invalidate();}
+function setSolo(on){isolated=on;soloBtn.setAttribute("aria-pressed",String(on));soloBtn.textContent=on?"Mostrar todos":"Aislar pétalo";setSelected(selected);}
+function focus(){const p=data.petals[selected];target=p.center.slice();const n=p.normal;yaw=Math.atan2(n[0],n[2]);pitch=clamp(Math.asin(clamp(n[1],-1,1)),-1.30,1.40);distance=3.15;invalidate();}
+function reset(){setSolo(false);yaw=.32;pitch=.35;distance=8.45;target=[0,-.53,0];invalidate();}
+function zoom(f){distance=clamp(distance*f,.75,20);invalidate();}
+dropdown.onchange=()=>{setSelected(+dropdown.value);focus();};
+document.getElementById("prev").onclick=()=>{setSelected(selected-1);focus();};
+document.getElementById("next").onclick=()=>{setSelected(selected+1);focus();};
+document.getElementById("focus").onclick=focus;
+soloBtn.onclick=()=>{setSolo(!isolated);if(isolated)focus();};
+document.getElementById("reset").onclick=reset;document.getElementById("zoomIn").onclick=()=>zoom(.80);document.getElementById("zoomOut").onclick=()=>zoom(1.25);
+let framePending=false, draw=null;
+function invalidate(){if(!draw||framePending)return;framePending=true;requestAnimationFrame(()=>{framePending=false;draw(false);});}
+if(!gl){fail("activa la aceleración gráfica de tu navegador.");}
+else try{
+function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+const vs=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec2 uv; layout(location=3) in float layer;
+uniform mat4 vp; out vec3 world; out vec3 normal; out vec2 texUV; flat out int id;
+void main(){ world=p; normal=n; texUV=uv; id=int(layer+.5); gl_Position=vp*vec4(p,1.); }`;
+const fs=`#version 300 es
+precision highp float; precision highp sampler2DArray;
+in vec3 world; in vec3 normal; in vec2 texUV; flat in int id;
+uniform sampler2DArray atlas; uniform vec3 eye; uniform int selected; uniform bool isolated; uniform bool picking;
+out vec4 color;
+void main(){
+ if(isolated && id!=selected)discard;
+ if(picking){color=vec4(float(id+1)/255.,0.,0.,1.);return;}
+ vec3 N=normalize(normal); if(!gl_FrontFacing)N=-N;
+ vec3 V=normalize(eye-world); vec3 L=normalize(vec3(-.5,.95,.7));
+ float l=.48+.52*max(0.,dot(N,L)); float rim=pow(1.-max(0.,dot(N,V)),2.5);
+ vec2 u=vec2(gl_FrontFacing?texUV.x:1.-texUV.x,1.-texUV.y);
+ float ink=texture(atlas,vec3(u,float(id))).a;
+ // Nearly black occlusion surface: the visible rose is drawn by words alone.
+ bool green=id==42;
+ vec3 base=green?vec3(.003,.010,.005):vec3(.010,.001,.005);
+ vec3 letters=green?vec3(.24,1.,.52):vec3(1.,.38,.64);
+ vec3 pale=green?vec3(.72,1.,.83):vec3(1.,.86,.94);
+ float shine=clamp(.30*l+.62*rim+(id==selected?0.15:0.),0.,1.);
+ vec3 c=base+mix(letters,pale,shine)*ink*(.92+.42*l);
+ color=vec4(clamp(c,0.,1.),1.);
+}`;
+const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+function bytes(b64){const raw=atob(b64),v=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)v[i]=raw.charCodeAt(i);return v.buffer;}
+const verts=new Float32Array(bytes(data.vertices)), inds=new Uint32Array(bytes(data.indices));
+if(verts.length!==data.vertexCount*9||inds.length!==data.triangleCount*3)throw Error("Malla incompleta");
+const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
+[[0,3,0],[1,3,12],[2,2,24],[3,1,32]].forEach(([i,n,off])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,36,off);});
+buffer=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buffer);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,inds,gl.STATIC_DRAW);
+const atlas=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D_ARRAY,atlas);
+const S=512, texCanvas=document.createElement("canvas");texCanvas.width=texCanvas.height=S;const ctx=texCanvas.getContext("2d");
+gl.texStorage3D(gl.TEXTURE_2D_ARRAY,10,gl.RGBA8,S,S,43);
+const fontFamily="'Segoe UI','Nirmala UI','Yu Gothic','Malgun Gothic','Microsoft YaHei','Leelawadee UI',sans-serif";
+function fitFont(text,size,maxWidth){while(size>14){ctx.font="600 "+size+"px "+fontFamily;if(ctx.measureText(text).width<=maxWidth)break;size-=2;}}
+for(let i=0;i<43;i++){
+ ctx.clearRect(0,0,S,S);ctx.textBaseline="middle";ctx.textAlign="center";ctx.fillStyle="#fff";
+ for(let row=0,y=15;y<S;y+=29,row++){
+  // The complete surface is built from repeated, correctly shaped phrases.
+  // Text on stem, leaves and sepals is also "I love you" in different languages.
+  const txt=i===42?data.petals[row%data.petals.length].phrase:data.petals[i].phrase;
+  ctx.direction=/[\u0590-\u08ff]/.test(txt)?"rtl":"ltr";
+  fitFont(txt,27,492);
+  const width=ctx.measureText(txt).width;
+  const count=Math.max(1,Math.floor(S/(width+12)));
+  const gap=S/count;
+  ctx.globalAlpha=row%4===0?1:.9;
+  for(let col=0;col<count;col++)ctx.fillText(txt,(col+.5)*gap,y);
+ }
+ ctx.globalAlpha=1;
+ gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,i,S,S,1,gl.RGBA,gl.UNSIGNED_BYTE,texCanvas);
+}
+gl.generateMipmap(gl.TEXTURE_2D_ARRAY);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const U=Object.fromEntries(["vp","eye","atlas","selected","isolated","picking"].map(k=>[k,gl.getUniformLocation(program,k)]));gl.uniform1i(U.atlas,0);
+const sub=(a,b)=>a.map((x,i)=>x-b[i]), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), norm=a=>{let n=Math.hypot(...a)||1;return a.map(x=>x/n);}, cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function lookAt(eye,at){const z=norm(sub(eye,at)),x=norm(cross([0,1,0],z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1];}
+function perspective(aspect){let f=1/Math.tan(Math.PI/12),near=.05,far=60;return [f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0];}
+function mul(a,b){let c=[];for(let j=0;j<4;j++)for(let i=0;i<4;i++)c[j*4+i]=a[i]*b[j*4]+a[4+i]*b[j*4+1]+a[8+i]*b[j*4+2]+a[12+i]*b[j*4+3];return c;}
+const pickFbo=gl.createFramebuffer(), pickTex=gl.createTexture(), pickDepth=gl.createRenderbuffer();
+let fw=0,fh=0;
+function resize(){let box=canvas.getBoundingClientRect(),r=Math.min(window.devicePixelRatio||1,1.35,1600/Math.max(box.width,box.height,1)),w=Math.max(1,Math.round(box.width*r)),h=Math.max(1,Math.round(box.height*r));if(w===fw&&h===fh)return;canvas.width=fw=w;canvas.height=fh=h;
+gl.bindFramebuffer(gl.FRAMEBUFFER,pickFbo);gl.bindTexture(gl.TEXTURE_2D,pickTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,pickTex,0);gl.bindRenderbuffer(gl.RENDERBUFFER,pickDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,pickDepth);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error("No se pudo crear el selector de pétalos");gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
+draw=function(picking){resize();gl.bindFramebuffer(gl.FRAMEBUFFER,picking?pickFbo:null);gl.viewport(0,0,fw,fh);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);const eye=[target[0]+distance*Math.sin(yaw)*Math.cos(pitch),target[1]+distance*Math.sin(pitch),target[2]+distance*Math.cos(yaw)*Math.cos(pitch)];
+gl.useProgram(program);gl.bindVertexArray(vao);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D_ARRAY,atlas);gl.uniformMatrix4fv(U.vp,false,new Float32Array(mul(perspective(fw/fh),lookAt(eye,target))));gl.uniform3fv(U.eye,eye);gl.uniform1i(U.selected,selected);gl.uniform1i(U.isolated,isolated?1:0);gl.uniform1i(U.picking,picking?1:0);gl.drawElements(gl.TRIANGLES,inds.length,gl.UNSIGNED_INT,0);};
+function pick(x,y){draw(true);const b=canvas.getBoundingClientRect();const px=clamp(Math.floor((x-b.left)*fw/b.width),0,fw-1),py=clamp(fh-1-Math.floor((y-b.top)*fh/b.height),0,fh-1),c=new Uint8Array(4);gl.readPixels(px,py,1,1,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.bindFramebuffer(gl.FRAMEBUFFER,null);if(c[0]>=1&&c[0]<=42)setSelected(c[0]-1);else invalidate();}
+let drag=null;
+canvas.addEventListener("pointerdown",e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;yaw+=(drag.x-e.clientX)*.008;pitch=clamp(pitch+(e.clientY-drag.y)*.008,-1.45,1.45);drag.x=e.clientX;drag.y=e.clientY;invalidate();});
+canvas.addEventListener("pointerup",e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<5)pick(e.clientX,e.clientY);drag=null;});canvas.addEventListener("pointercancel",()=>drag=null);
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-250,250)*.0015));},{passive:false});
+canvas.addEventListener("keydown",e=>{switch(e.key){case "ArrowLeft":yaw+=.12;break;case "ArrowRight":yaw-=.12;break;case "ArrowUp":pitch=clamp(pitch+.12,-1.45,1.45);break;case "ArrowDown":pitch=clamp(pitch-.12,-1.45,1.45);break;case "+":zoom(.85);break;case "-":zoom(1.15);break;default:return;}e.preventDefault();invalidate();});
+new ResizeObserver(invalidate).observe(canvas);canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();fail("se perdió la conexión con la GPU. Recarga la página.");});draw(false);setSelected(0);
+const dbg=gl.getExtension("WEBGL_debug_renderer_info");const gpu=dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):"WebGL 2";
+document.getElementById("badge").textContent=/swiftshader|llvmpipe|software/i.test(gpu)?"WEBGL · MODO SOFTWARE":"WEBGL 2 · VISOR LOCAL";document.getElementById("badge").title=gpu;
+document.documentElement.dataset.ready="true";
+console.info("Rosa lista",data.vertexCount,data.triangleCount,gpu);
+}catch(e){console.error(e);fail(e.message);}
+</script></body></html>
